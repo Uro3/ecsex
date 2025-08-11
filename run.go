@@ -40,12 +40,7 @@ func Run(ctx context.Context) error {
 		return err
 	}
 
-	err = client.ExecuteCommand(ctx, cluster, task, container, command)
-	if err != nil {
-		return err
-	}
-
-	return nil
+	return client.ExecuteCommand(ctx, cluster, task, container, command)
 }
 
 func selectCluster(ctx context.Context, client *ECSClient) (string, error) {
