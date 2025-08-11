@@ -15,25 +15,23 @@ func Run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("You chose cluster: %q\n", cluster)
 
 	service, err := selectService(ctx, client, cluster)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("You chose service: %q\n", service)
 
 	task, err := selectTask(ctx, client, cluster, service)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("You chose task: %q\n", task)
 
 	container, err := selectContainer(ctx, client, cluster, task)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("You chose container: %q\n", container)
+
+	fmt.Printf("You will connect to\n  Task: %q\n  Container: %q\n\n", task, container)
 
 	command, err := promptInput("Enter command to execute in container", "/bin/sh")
 	if err != nil {
