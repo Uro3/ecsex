@@ -35,7 +35,12 @@ func Run(ctx context.Context) error {
 	}
 	fmt.Printf("You chose container: %q\n", container)
 
-	err = client.ExecuteCommand(ctx, cluster, task, container, "/bin/sh")
+	command, err := promptInput("Enter command to execute in container", "/bin/sh")
+	if err != nil {
+		return err
+	}
+
+	err = client.ExecuteCommand(ctx, cluster, task, container, command)
 	if err != nil {
 		return err
 	}
