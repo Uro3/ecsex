@@ -1,10 +1,13 @@
 module github.com/Uro3/ecsex
 
-go 1.24.6
+go 1.24
+
+toolchain go1.24.6
 
 require (
 	github.com/aws/aws-sdk-go-v2/config v1.30.3
 	github.com/aws/aws-sdk-go-v2/service/ecs v1.62.0
+	github.com/manifoldco/promptui v0.9.0
 )
 
 require (
@@ -21,6 +24,5 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sts v1.36.0 // indirect
 	github.com/aws/smithy-go v1.22.5 // indirect
 	github.com/chzyer/readline v0.0.0-20180603132655-2972be24d48e // indirect
-	github.com/manifoldco/promptui v0.9.0 // indirect
 	golang.org/x/sys v0.0.0-20181122145206-62eef0e2fa9b // indirect
 )
