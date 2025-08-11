@@ -3,8 +3,6 @@ package ecsex
 import (
 	"context"
 	"fmt"
-
-	"github.com/manifoldco/promptui"
 )
 
 func Run(ctx context.Context) error {
@@ -22,11 +20,7 @@ func Run(ctx context.Context) error {
 		return nil
 	}
 
-	prompt := promptui.Select{
-		Label: "Select Cluster",
-		Items: clusters,
-	}
-	_, cluster, err := prompt.Run()
+	cluster, err := promptSelect("Select Cluster", clusters)
 	if err != nil {
 		return err
 	}
@@ -41,11 +35,7 @@ func Run(ctx context.Context) error {
 		return nil
 	}
 
-	prompt = promptui.Select{
-		Label: "Select Service",
-		Items: services,
-	}
-	_, service, err := prompt.Run()
+	service, err := promptSelect("Select Service", services)
 	if err != nil {
 		return err
 	}
@@ -60,11 +50,7 @@ func Run(ctx context.Context) error {
 		return nil
 	}
 
-	prompt = promptui.Select{
-		Label: "Select Task",
-		Items: tasks,
-	}
-	_, task, err := prompt.Run()
+	task, err := promptSelect("Select Task", tasks)
 	if err != nil {
 		return err
 	}
@@ -79,11 +65,7 @@ func Run(ctx context.Context) error {
 		return nil
 	}
 
-	prompt = promptui.Select{
-		Label: "Select Container",
-		Items: containers,
-	}
-	_, container, err := prompt.Run()
+	container, err := promptSelect("Select Container", containers)
 	if err != nil {
 		return err
 	}
