@@ -62,8 +62,11 @@ func selectService(ctx context.Context, client *ECSClient, cluster string) (stri
 	if err != nil {
 		return "", err
 	}
-	if len(services) == 0 {
+	switch len(services) {
+	case 0:
 		return "", fmt.Errorf("no services found in cluster %s", cluster)
+	case 1:
+		return services[0], nil
 	}
 
 	service, err := promptSelect("Select Service", services)
@@ -78,8 +81,11 @@ func selectTask(ctx context.Context, client *ECSClient, cluster, service string)
 	if err != nil {
 		return "", err
 	}
-	if len(tasks) == 0 {
+	switch len(tasks) {
+	case 0:
 		return "", fmt.Errorf("no tasks found for service %s in cluster %s", service, cluster)
+	case 1:
+		return tasks[0], nil
 	}
 
 	task, err := promptSelect("Select Task", tasks)
@@ -94,8 +100,11 @@ func selectContainer(ctx context.Context, client *ECSClient, cluster, task strin
 	if err != nil {
 		return "", err
 	}
-	if len(containers) == 0 {
+	switch len(containers) {
+	case 0:
 		return "", fmt.Errorf("no containers found for task %s in cluster %s", task, cluster)
+	case 1:
+		return containers[0], nil
 	}
 
 	container, err := promptSelect("Select Container", containers)
