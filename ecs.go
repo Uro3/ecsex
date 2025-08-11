@@ -3,6 +3,7 @@ package ecsex
 import (
 	"context"
 	"fmt"
+	"os/exec"
 
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/ecs"
@@ -88,17 +89,11 @@ func (c *ECSClient) ExecuteCommand(ctx context.Context, cluster string, task str
 	if cluster == "" || task == "" || container == "" {
 		return fmt.Errorf("cluster ARN, task ARN, and container name cannot be empty")
 	}
-	input := &ecs.ExecuteCommandInput{
-		Cluster:    &cluster,
-		Task:       &task,
-		Container:  &container,
-		Command:    &command,
-		Interactive: true,
-	}
-	_, err := c.client.ExecuteCommand(ctx, input)
+
+	out, err := exec.Command("sh", "-c", fmt.Sprintf("unbuffer aws ecs execute-command --interactive --cluster %s --task %s --container %s --command \"%s\"", cluster, task, container, command)).Output()
 	if err != nil {
 		return err
 	}
-
+	fmt.Println(string(out))
 	return nil
 }
