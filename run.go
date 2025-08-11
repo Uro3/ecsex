@@ -35,6 +35,11 @@ func Run(ctx context.Context) error {
 	}
 	fmt.Printf("You chose container: %q\n", container)
 
+	err = client.ExecuteCommand(ctx, cluster, task, container, "echo 'Hello World!'")
+	if err != nil {
+		return err
+	}
+
 	return nil
 }
 

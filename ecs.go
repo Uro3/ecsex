@@ -83,3 +83,22 @@ func (c *ECSClient) ListContainers(ctx context.Context, cluster string, task str
 
 	return containers, nil
 }
+
+func (c *ECSClient) ExecuteCommand(ctx context.Context, cluster string, task string, container string, command string) error {
+	if cluster == "" || task == "" || container == "" {
+		return fmt.Errorf("cluster ARN, task ARN, and container name cannot be empty")
+	}
+	input := &ecs.ExecuteCommandInput{
+		Cluster:    &cluster,
+		Task:       &task,
+		Container:  &container,
+		Command:    &command,
+		Interactive: true,
+	}
+	_, err := c.client.ExecuteCommand(ctx, input)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
